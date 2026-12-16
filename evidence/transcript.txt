@@ -1,0 +1,64 @@
+$ git clone <repo> && cd <repo>
+$ sha256sum -c evidence/SHA256SUMS
+report.md: OK
+README.md: OK
+harness/mptokenauthorize.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+$ bash run_all.sh
+report.md: OK
+README.md: OK
+harness/mptokenauthorize.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+case=self-holder-malformed result=temMALFORMED expected=temMALFORMED status=PASS sha256=d10be23df3f1202b7d8c8fb1d1b79eb38c6110250fc6af462577a3c904cb849f
+case=distinct-holder-ok result=tesSUCCESS expected=tesSUCCESS status=PASS sha256=653c1948a920ce593204a24e9ee4b454fb10d65b38a7d41f6e8105d207cca3ac
+case=no-holder-ok result=tesSUCCESS expected=tesSUCCESS status=PASS sha256=b4c6ba8e3f9406fee7300f02dc5b9e3a6db53213bc8b344966c3887831c15915
+case=unauthorize-missing-token result=tecOBJECT_NOT_FOUND expected=tecOBJECT_NOT_FOUND status=PASS sha256=f49dc0e4e7f1d482a029a0b21582aae690ee6cff27d22764035c8b8fe1cee95b
+case=unauthorize-nonzero-amount result=tecHAS_OBLIGATIONS expected=tecHAS_OBLIGATIONS status=PASS sha256=f5b9c976e63163577a90a35546942c404c5aef82fa5e89885791b216a53c5d63
+case=unauthorize-locked-amount result=tecHAS_OBLIGATIONS expected=tecHAS_OBLIGATIONS status=PASS sha256=a8c7122a3f9adae453a14c352b79baaffec32053f1488c075b6918ea9bd18575
+case=unauthorize-vault-locked result=tecNO_PERMISSION expected=tecNO_PERMISSION status=PASS sha256=a3b1a1fd5eb85ba28924078c224917292f167cf3833e9d5ca278641a061902ba
+case=unauthorize-zero-ok result=tesSUCCESS expected=tesSUCCESS status=PASS sha256=77f555f615ea49f3b3439cfcabf01ec1e9da0e6d70f975174b8a491e7fe8eedb
+case=unauthorize-after-issuance-destroyed-zero result=tesSUCCESS expected=tesSUCCESS status=PASS sha256=05535b575d368651341cb41b22b6caa3be72802e4ee3d8b1a70487c4e0e72577
+case=holder-create-missing-issuance result=tecOBJECT_NOT_FOUND expected=tecOBJECT_NOT_FOUND status=PASS sha256=5f4fb7a840b9f123771f7c6f922a8b5b9db1654590c0a27c927e31624c68579c
+case=holder-create-issuer-as-holder result=tecNO_PERMISSION expected=tecNO_PERMISSION status=PASS sha256=d0999e92584445032c3b416c3b0d8cd9283bd3159e2a89d83d0af8e2b3489d81
+case=holder-create-duplicate result=tecDUPLICATE expected=tecDUPLICATE status=PASS sha256=bc90f95da3f6ef8375f13cb334db9aaaaf3df91dda7670b17571927ad4f35ee9
+case=holder-create-ok result=tesSUCCESS expected=tesSUCCESS status=PASS sha256=df42692cd685cb256f5038b9053eecb08a9d23b1acfa8cf0b8c5f055d025f2d0
+case=issuer-missing-holder result=tecNO_DST expected=tecNO_DST status=PASS sha256=bef7eb9ce4fbb00ff5eef77da0ebc39e9807e57219b958c33ac56a20e803add8
+case=issuer-missing-issuance result=tecOBJECT_NOT_FOUND expected=tecOBJECT_NOT_FOUND status=PASS sha256=9b4709a855d0267057839c5f70a5644de572e06c42f46db2c35d08faa86f23c7
+case=issuer-non-issuer-actor result=tecNO_PERMISSION expected=tecNO_PERMISSION status=PASS sha256=28c8684c91300c791cda7d099319e6e373e8cc4d5a45327033b1b2972f3aec88
+case=issuer-no-require-auth result=tecNO_AUTH expected=tecNO_AUTH status=PASS sha256=505ae9671bcc752bb90983b0cc7b6ec3121d83a55052bf549eb554d2b70e36bf
+case=issuer-token-not-created result=tecOBJECT_NOT_FOUND expected=tecOBJECT_NOT_FOUND status=PASS sha256=d77fcdc1f4993f76a1c69f08fff3a3d046fcb5de113188d78375e76f82f61d24
+case=issuer-pseudo-account-protected result=tecNO_PERMISSION expected=tecNO_PERMISSION status=PASS sha256=a49295d3a8165d39b9900d686af1a0d07256b30da3d0478ddc1762ad174a5ccd
+case=issuer-authorize-ok result=tesSUCCESS expected=tesSUCCESS status=PASS sha256=cfdadbb2c90b3074ab83868008cc2d4dda95d0f57e6cf6bcdac70179f3b4f1fc
+case=create-token-dir-insert-ok result=tesSUCCESS:owner_node_set expected=tesSUCCESS:owner_node_set status=PASS sha256=37cffecab4e7b4ec39dad45101c9bc89ee96862236dd6c54b67de6c4a096c765
+case=create-token-dir-full result=tecDIR_FULL expected=tecDIR_FULL status=PASS sha256=e1a1f52aa91f2f1718f16fa0de15170cda814ce35919962f9ab4fd72710dc8a1
+case=account-deletion-holder-gone result=tecNO_DST expected=tecNO_DST status=PASS sha256=aadfe8c37f197bfcb6daf9660f4735120b0545eb1d6c876e74efcc8740ec5d21
+case=resource-exhaustion-1000-authorizes result=1000 expected=1000 status=PASS sha256=ef9fb47904fe79171d9e9f1d030c46d198a4a0e39e201badce039ba775d4b991
+case=resource-exhaustion-fee-bound result=50 expected=50 status=PASS sha256=b2572ab3ff53d2433bd7f5f1e0acd90e906002d57a5064db392592051b2be1f1
+case=manifest-report.md result=5d678b6b352a130e1b4ada53210f72d96b04ca88c3b7a25d4f535e6306b76e05 expected=5d678b6b352a130e1b4ada53210f72d96b04ca88c3b7a25d4f535e6306b76e05 status=PASS sha256=868435a3292b4a3e9f78836bfcfc05075cc4937834af01dae1f713b7c01000bc
+case=manifest-README.md result=be3a303fea77a14a09840d6a0ff03de256cce698779f2adadf916210b18c9d2b expected=be3a303fea77a14a09840d6a0ff03de256cce698779f2adadf916210b18c9d2b status=PASS sha256=31ebd7336d7f5f4913a2063905d1525d02851d3300d5596afa133eca1f4c7958
+case=manifest-tamper-detected result=True expected=True status=PASS sha256=4dca0e55e4c73603462e331068092cdc9ff7fc0c941152b1e32a955fd99eb477
+manifest-tamper recorded=5d678b6b352a130e1b4ada53210f72d96b04ca88c3b7a25d4f535e6306b76e05 actual=fbb3d8d25363a389ba55dd6d19ae212bff758ad445b83ce0b836a33fb125c669
+cases=28 passed=28
+harness=PASS
+report.md: OK
+README.md: OK
+harness/mptokenauthorize.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+exit=0
+$ tamper-abort check (same commands as CI tamper-abort job)
+report.md: FAILED
+README.md: OK
+harness/mptokenauthorize.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+ABORT before regeneration: manifest verification failed as expected
+report.md: OK
+README.md: OK
+harness/mptokenauthorize.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+manifest restored and verified OK
+sha256sum: WARNING: 1 computed checksum did NOT match
